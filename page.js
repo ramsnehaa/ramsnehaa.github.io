@@ -60,4 +60,4 @@ document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e =
 }));
 addEventListener("hashchange", settle); addEventListener("pageshow", settle); settle();
 // The laptop plays one recorded ShardSwarm run, once, then rests on the result. Not for visitors who ask for less motion or less data.
-const run = $("#run"); if (run && !calm.matches && !navigator.connection?.saveData) addEventListener("load", () => { const film = new Image(); film.src = "img/shardswarm-lab-run-930.webp"; film.decode?.().then(() => { run.querySelector("source").remove(); const i = run.querySelector("img"); i.removeAttribute("srcset"); i.src = film.src; }).catch(() => {}); });
+const run = $("#run"); if (run && !calm.matches && !navigator.connection?.saveData) addEventListener("load", () => { const film = new Image(); film.src = "shardswarm-lab-run-930.webp"; film.decode?.().then(() => { run.querySelector("source").remove(); const i = run.querySelector("img"); i.removeAttribute("srcset"); i.src = film.src; }).catch(() => {}); });

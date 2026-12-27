@@ -1,5 +1,5 @@
-@font-face{font-family:Name;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Name;src:url(instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#18181b;--quiet:#66666c;--page:#fdfdfc;--left:max(24px,12vw);--tall:clamp(290px,49vh,480px);--gap:clamp(56px,5.6vw,84px);--soft:0 1px 2px #0003,0 12px 26px -14px #0006}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 1rem/1.45 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--page);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
