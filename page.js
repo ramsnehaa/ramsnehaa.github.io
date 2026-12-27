@@ -59,5 +59,16 @@ document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e =
   if (outside(e.target) && outside(pressed) && getSelection().isCollapsed && Date.now() - since > 400) close(); // selecting words or double-clicking doesn't close it
 }));
 addEventListener("hashchange", settle); addEventListener("pageshow", settle); settle();
-// The laptop plays one recorded ShardSwarm run, once, then rests on the result. Not for visitors who ask for less motion or less data.
-const run = $("#run"); if (run && !calm.matches && !navigator.connection?.saveData) addEventListener("load", () => { const film = new Image(); film.src = "shardswarm-lab-run-930.webp"; film.decode?.().then(() => { run.querySelector("source").remove(); const i = run.querySelector("img"); i.removeAttribute("srcset"); i.src = film.src; }).catch(() => {}); });
+// A picture that fails to arrive is asked for again, up to three times, first as an ordinary JPEG.
+document.querySelectorAll("picture img").forEach(i => {
+  let tries = 0; const again = () => { if (tries++ < 3) setTimeout(() => { i.parentElement.querySelector("source")?.remove(); const set = i.srcset; i.srcset = ""; i.srcset = set; }, tries * 1500); };
+  i.addEventListener("error", again); if (i.complete && i.currentSrc && !i.naturalWidth) again();
+});
+// Once the first screen is there, the rest of the row is fetched, so it is ready before anyone swipes.
+addEventListener("load", () => shelf.querySelectorAll("img").forEach(i => { i.loading = "eager"; }));
+// The laptop plays one recorded ShardSwarm run, once, then rests on the result. It loads last, and only on big screens: not for visitors on a slow connection or who ask for less motion or less data.
+const run = $("#run"), net = navigator.connection;
+if (run && innerWidth >= 900 && !calm.matches && !net?.saveData && !/2g|3g/.test(net?.effectiveType)) addEventListener("load", async () => {
+  await Promise.all([...shelf.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+  const film = new Image(); film.src = "img/shardswarm-lab-run-930.webp"; film.decode().then(() => { run.querySelector("source")?.remove(); const i = run.querySelector("img"); i.removeAttribute("srcset"); i.src = film.src; }).catch(() => {});
+});
