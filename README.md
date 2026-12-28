@@ -21,4 +21,4 @@ There are also two publications, KIIT for the Goals and KOMMUNIQUE, which I help
 - Each picture shows a tiny preview until the sharp one arrives.
 - It works with a keyboard, without JavaScript, and with reduced motion.
 
-This repository holds the finished site: `index.html`, with pictures in `img/` and fonts in `fonts/`.
+This repository holds the finished site: `index.html`, with pictures in `img/` and fonts in `fonts/`. A small script builds `index.html` from separate files for the words, the look and the movement, so nobody edits it by hand.
